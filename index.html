@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabelia | Helado Artesanal & Cafetería</title>
+
+    <!-- Tipografías Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- PALETA: CELESTE ARQUITECTÓNICO & NUEVA ANIMACIÓN DE BOTONES --- */
+        :root {
+            --bg-dark: #1A2228;             
+            --bg-surface: #242E35;          
+            --bg-card: rgba(244, 246, 248, 0.04); 
+            
+            --accent-primary: #5B8FA8;      
+            --accent-secondary: #7FA3B0;    
+            --gold-primary: #D4AF37;        
+            --greige-light: #F0F4F7;        
+            --greige-muted: #9AA8B2;        
+            
+            --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            --instagram-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --pedidosya-color: #EB174C;
+            --ambient-glow: rgba(91, 143, 168, 0.14); 
+            
+            --text-white: #F4F8FA;          
+            --text-muted: #9AA8B2;          
+            
+            --font-luxury: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* --- GLOW AMBIENTAL CELESTE --- */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--ambient-glow) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(127, 163, 176, 0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NUEVA ANIMACIÓN DE BOTONES: BARRIDO DE LUZ + BORDE DINÁMICO --- */
+        @keyframes borderGlow {
+            0%, 100% {
+                border-color: rgba(91, 143, 168, 0.4);
+                box-shadow: 0 0 0px rgba(91, 143, 168, 0);
+            }
+            50% {
+                border-color: var(--accent-primary);
+                box-shadow: 0 0 18px rgba(91, 143, 168, 0.5);
+            }
+        }
+
+        .luminous-btn {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(91, 143, 168, 0.5);
+            background: rgba(91, 143, 168, 0.05);
+            animation: borderGlow 4s infinite ease-in-out;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        /* Efecto de destello de luz que cruza el botón en diagonal */
+        .luminous-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+
+        .luminous-btn:hover::before {
+            left: 100%;
+        }
+
+        .luminous-btn:hover {
+            background: var(--accent-primary) !important;
+            color: #fff !important;
+            border-color: #FFFFFF !important;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(91, 143, 168, 0.6) !important;
+            animation: none;
+        }
+
+        /* Botón específico para PedidosYa en el header con su color distintivo */
+        @keyframes borderGlowPy {
+            0%, 100% {
+                border-color: rgba(235, 23, 76, 0.4);
+                box-shadow: 0 0 0px rgba(235, 23, 76, 0);
+            }
+            50% {
+                border-color: var(--pedidosya-color);
+                box-shadow: 0 0 18px rgba(235, 23, 76, 0.5);
+            }
+        }
+
+        .luminous-btn-py {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(235, 23, 76, 0.5);
+            background: rgba(235, 23, 76, 0.05);
+            animation: borderGlowPy 4s infinite ease-in-out;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+
+        .luminous-btn-py::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+
+        .luminous-btn-py:hover::before {
+            left: 100%;
+        }
+
+        .luminous-btn-py:hover {
+            background: var(--pedidosya-color) !important;
+            color: #fff !important;
+            border-color: #FFFFFF !important;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(235, 23, 76, 0.6) !important;
+            animation: none;
+        }
+
+        /* --- HEADER Y LOGO --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 12px 6%;
+            background: rgba(26, 34, 40, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(244, 246, 248, 0.08);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .brand-icon-svg {
+            width: 48px;
+            height: 48px;
+            transition: var(--transition-smooth);
+            filter: drop-shadow(0px 2px 8px rgba(212, 175, 55, 0.25));
+        }
+
+        .brand-container:hover .brand-icon-svg {
+            transform: rotate(15deg) scale(1.05);
+            filter: drop-shadow(0px 4px 15px rgba(212, 175, 55, 0.45));
+        }
+
+        .brand-logo {
+            font-family: var(--font-luxury);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover { color: var(--accent-primary); }
+
+        .nav-actions-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn-gold {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+        }
+
+        .nav-btn-py {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+        }
+
+        /* --- HERO --- */
+        .hero-section {
+            padding: 180px 6% 80px;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text .gold-subtitle {
+            font-family: var(--font-luxury);
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-luxury);
+            font-size: clamp(2.5rem, 4.5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .hero-text h1 span {
+            color: var(--greige-light);
+            font-style: italic;
+            border-bottom: 2px solid var(--accent-primary);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-gold-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-white);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+        }
+
+        .hero-img-box {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(154, 168, 178, 0.2);
+            height: 480px;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- SECCIÓN GENERAL --- */
+        .section-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 80px 6%;
+        }
+
+        .section-title-gold {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title-gold span {
+            font-family: var(--font-luxury);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title-gold h2 {
+            font-family: var(--font-luxury);
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* --- TABS Y VISTA DEL MENÚ --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            border: 2px solid rgba(91, 143, 168, 0.4);
+            color: var(--text-muted);
+            padding: 12px 26px;
+            border-radius: 40px;
+            font-family: var(--font-luxury);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: rgba(244, 246, 248, 0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-primary);
+            color: var(--text-white);
+            border-color: #FFFFFF;
+            font-weight: 700;
+            box-shadow: 0 0 25px rgba(91, 143, 168, 0.8);
+            animation: none;
+        }
+
+        .menu-content-panel {
+            display: none;
+        }
+
+        .menu-content-panel.active-panel {
+            display: block;
+        }
+
+        /* --- GRILLA DE SABORES DE HELADERÍA --- */
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat( auto-fill, minmax(220px, 1fr) );
+            gap: 15px;
+        }
+
+        .flavor-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(244, 246, 248, 0.06);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            color: var(--text-white);
+        }
+
+        .flavor-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            background: rgba(91, 143, 168, 0.08);
+        }
+
+        .flavor-item i {
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+        }
+
+        /* --- VISOR DIGITAL HEYZINE --- */
+        .flipbook-container {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(154, 168, 178, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .flipbook-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .flipbook-actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-flipbook-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 30px;
+        }
+
+        /* --- SEDES --- */
+        .sedes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .sede-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(154, 168, 178, 0.15);
+            border-radius: 24px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition-smooth);
+        }
+
+        .sede-card:hover {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .sede-header {
+            margin-bottom: 20px;
+        }
+
+        .sede-header span {
+            font-family: var(--font-luxury);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+        }
+
+        .sede-header h3 {
+            font-family: var(--font-luxury);
+            font-size: 1.6rem;
+            margin-top: 5px;
+        }
+
+        .sede-info-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .sede-info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .sede-info-list i {
+            color: var(--accent-secondary);
+            margin-top: 5px;
+        }
+
+        .sede-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sede-outline {
+            flex: 1;
+            text-align: center;
+            padding: 10px 12px;
+            color: var(--text-white);
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTACTO Y SUGERENCIAS --- */
+        .contact-box {
+            background: var(--bg-surface);
+            border: 1px solid rgba(154, 168, 178, 0.15);
+            border-radius: 24px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-luxury);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .social-box {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(244, 246, 248, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .social-box span {
+            font-family: var(--font-luxury);
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .instagram-banner-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--instagram-gradient);
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .instagram-banner-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(220, 39, 67, 0.4);
+        }
+
+        .instagram-banner-btn i {
+            font-size: 1.8rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            background: rgba(244, 246, 248, 0.05);
+            border: 1px solid rgba(154, 168, 178, 0.2);
+            padding: 14px 18px;
+            border-radius: 10px;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-select option {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: var(--accent-primary);
+            background: rgba(244, 246, 248, 0.08);
+            box-shadow: 0 0 15px rgba(91, 143, 168, 0.2);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            color: var(--text-white);
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* --- STAFF --- */
+        .staff-section {
+            padding: 80px 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(244, 246, 248, 0.08);
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .staff-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(154, 168, 178, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .staff-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .staff-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .staff-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.6s ease;
+        }
+
+        .staff-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .staff-details {
+            padding: 22px 25px 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .staff-details .sede-tag {
+            font-family: var(--font-luxury);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .staff-details h4 {
+            font-family: var(--font-luxury);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-white);
+        }
+
+        .staff-role-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 3px 10px;
+            background: rgba(91, 143, 168, 0.15);
+            border: 1px solid rgba(91, 143, 168, 0.3);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .staff-details p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(244, 246, 248, 0.08);
+            background: var(--bg-surface);
+            padding: 40px 6%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .instagram-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(244, 246, 248, 0.05);
+            border: 1px solid rgba(154, 168, 178, 0.2);
+            color: var(--text-white);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .instagram-footer-btn:hover {
+            background: var(--instagram-gradient);
+            color: #fff;
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 5px 20px rgba(220, 39, 67, 0.4);
+            border-color: transparent;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-section, .sedes-grid, .contact-box { grid-template-columns: 1fr; }
+            .staff-grid { grid-template-columns: repeat(2, 1fr); }
+            nav { display: none; }
+            .flipbook-container { height: 450px; }
+        }
+
+        @media (max-width: 600px) {
+            .staff-grid { grid-template-columns: 1fr; }
+            .flipbook-container { height: 380px; }
+            .flavors-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- HEADER DE NAVEGACIÓN -->
+    <header>
+        <a href="#" class="brand-container">
+            <svg class="brand-icon-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="rabeliaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#BF953F"/>
+                        <stop offset="25%" stop-color="#FCF6BA"/>
+                        <stop offset="50%" stop-color="#B38728"/>
+                        <stop offset="75%" stop-color="#FBF5B7"/>
+                        <stop offset="100%" stop-color="#AA771C"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" stroke="url(#rabeliaGold)" stroke-width="2.5" stroke-dasharray="5,3.5"/>
+                <circle cx="100" cy="100" r="82" stroke="url(#rabeliaGold)" stroke-width="1.2"/>
+                <path d="M 100,32 C 122,32 138,48 138,70 C 138,82 128,95 100,100 C 72,95 62,82 62,70 C 62,48 78,32 100,32 Z" stroke="url(#rabeliaGold)" stroke-width="2" fill="none"/>
+                <path d="M 100,168 C 122,168 138,152 138,130 C 138,118 128,105 100,100 C 72,105 62,118 62,130 C 62,152 78,168 100,168 Z" stroke="url(#rabeliaGold)" stroke-width="2" fill="none"/>
+                <path d="M 32,100 C 32,78 48,62 70,62 C 82,62 95,72 100,100 C 95,128 82,138 70,138 C 48,138 32,122 32,100 Z" stroke="url(#rabeliaGold)" stroke-width="2" fill="none"/>
+                <path d="M 168,100 C 168,78 152,62 130,62 C 118,62 105,72 100,100 C 105,128 118,138 130,138 C 152,138 168,122 168,100 Z" stroke="url(#rabeliaGold)" stroke-width="2" fill="none"/>
+                <path d="M 100,38 L 100,75 M 88,42 L 95,72 M 112,42 L 105,72 M 78,52 L 90,70 M 122,52 L 110,70" stroke="url(#rabeliaGold)" stroke-width="1"/>
+                <path d="M 100,162 L 100,125 M 88,158 L 95,128 M 112,158 L 105,128 M 78,148 L 90,130 M 122,148 L 110,130" stroke="url(#rabeliaGold)" stroke-width="1"/>
+                <path d="M 38,100 L 75,100 M 42,88 L 72,95 M 42,112 L 72,105 M 52,78 L 70,90 M 52,122 L 70,110" stroke="url(#rabeliaGold)" stroke-width="1"/>
+                <path d="M 162,100 L 125,100 M 158,88 L 128,95 M 158,112 L 128,105 M 148,78 L 130,90 M 148,122 L 130,110" stroke="url(#rabeliaGold)" stroke-width="1"/>
+                <circle cx="100" cy="23" r="3" fill="url(#rabeliaGold)"/>
+                <circle cx="100" cy="177" r="3" fill="url(#rabeliaGold)"/>
+                <circle cx="23" cy="100" r="3" fill="url(#rabeliaGold)"/>
+                <circle cx="177" cy="100" r="3" fill="url(#rabeliaGold)"/>
+                <text x="100" y="116" font-family="'Cinzel', serif" font-size="52" font-weight="700" fill="url(#rabeliaGold)" text-anchor="middle">R</text>
+            </svg>
+            <span class="brand-logo">Rabelia</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#sede">Sedes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions-container">
+            <a href="https://www.pedidosya.com.ar" target="_blank" class="nav-btn-py luminous-btn-py"><i class="fa-solid fa-bag-shopping"></i> PedidosYa</a>
+            <a href="https://wa.me/5491100000000" target="_blank" class="nav-btn-gold luminous-btn"><i class="fab fa-whatsapp"></i> Pedir Online</a>
+        </div>
+    </header>
+
+    <!-- HERO PRINCIPAL -->
+    <section class="hero-section">
+        <div class="hero-text">
+            <span class="gold-subtitle">Heladería & Cafetería Artesanal</span>
+            <h1>Sabor de Autor & <span>Momentos Únicos</span></h1>
+            <p>Descubrí el auténtico gelato artesanal y nuestra cafetería de especialidad en nuestras sedes de Muñiz, Bella Vista y Villa de Mayo.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn-gold-main luminous-btn">
+                    <i class="fa-solid fa-utensils"></i> Explorar el Menú
+                </a>
+            </div>
+        </div>
+        <div class="hero-img-box">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=80" alt="Rabelia Artesanal">
+        </div>
+    </section>
+
+    <!-- MENÚ INTERACTIVO -->
+    <main class="section-wrapper" id="menu">
+        <div class="section-title-gold">
+            <span>Carta Digital</span>
+            <h2>Nuestro Menú</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn luminous-btn" id="btn-tab-helados" onclick="toggleTabMenu('helados')"><i class="fa-solid fa-ice-cream"></i> Helados Artesanales</button>
+            <button class="tab-btn luminous-btn" id="btn-tab-cafeteria" onclick="toggleTabMenu('cafeteria')"><i class="fa-solid fa-mug-hot"></i> Cafetería & Salón</button>
+        </div>
+
+        <!-- PANEL HELADOS ARTESANALES -->
+        <div id="panel-helados" class="menu-content-panel">
+            <div class="flavors-grid">
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Alfajor Rabelia</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Amarula</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Ananá</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Ananá al champagne</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Banana</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Banana split</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Bananita DOLCA</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Banatella</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Cadbury</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Cereza</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Cheesecake</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche c/Bomb</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche c/Brownie</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche c/Nueces</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche Granizado</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Dulce de leche tentación</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Durazno</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Espumón Rabelia</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Frambuesa</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Frutilla a la Crema</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Frutilla a la Reina</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Frutilla c/Gancia</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Frutos del Bosque</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Granizado</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Kinder</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Limón</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Limón Rabelia</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Maracuyá</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Marroc</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Menta Granizada</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Mousse de chocolate</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Mousse de limón</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Naranja frutada</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Pistacho</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Pomelo Rosado</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Sambayón</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Tentación Oreo</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Tiramisú</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Tramontana</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Vainilla</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Volcán de Oreo</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate Amargo</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate Balcarce</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate Blanco</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate c/Brownie</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate con almendras</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate Nevado</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocolate Rabelia</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Chocotorta</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Crema Americana</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Crema de Almendras</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Crema del Cielo</div>
+                <div class="flavor-item"><i class="fa-solid fa-circle"></i> Crema Rusa</div>
+            </div>
+        </div>
+
+        <!-- PANEL CAFETERÍA CON CARTA DIGITAL DE HEYZINE -->
+        <div id="panel-cafeteria" class="menu-content-panel">
+            <div class="flipbook-container">
+                <iframe src="https://heyzine.com/flip-book/1a34b52d21.html" allowfullscreen="true" title="Menú Cafetería Rabelia"></iframe>
+            </div>
+            <div class="flipbook-actions">
+                <a href="https://heyzine.com/flip-book/1a34b52d21.html" target="_blank" class="btn-flipbook-link luminous-btn">
+                    <i class="fa-solid fa-up-right-from-square"></i> Abrir Carta en Pantalla Completa
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- SUCURSALES -->
+    <section class="section-wrapper" id="sede" style="padding-top: 0;">
+        <div class="section-title-gold">
+            <span>Encontranos</span>
+            <h2>Nuestras Sedes</h2>
+        </div>
+
+        <div class="sedes-grid">
+            <!-- Sede Muñiz -->
+            <div class="sede-card">
+                <div>
+                    <div class="sede-header">
+                        <span>Sucursal</span>
+                        <h3>Sede Muñiz</h3>
+                    </div>
+                    <ul class="sede-info-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>San José 997, B1662DAT Muñiz, Provincia de Buenos Aires</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Todos los días: 12:00 PM a 12:00 AM</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Atención Directa: +54 9 11 0000-0000</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sede-actions">
+                    <a href="https://maps.google.com" target="_blank" class="btn-sede-outline luminous-btn"><i class="fa-solid fa-map-location-dot"></i> Ver Mapa</a>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="btn-sede-outline luminous-btn"><i class="fab fa-whatsapp"></i> Delivery</a>
+                </div>
+            </div>
+
+            <!-- Sede Bella Vista -->
+            <div class="sede-card">
+                <div>
+                    <div class="sede-header">
+                        <span>Sucursal</span>
+                        <h3>Sede Bella Vista</h3>
+                    </div>
+                    <ul class="sede-info-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Av. Senador Morón 1910, B1661IPQ Bella Vista, Provincia de Buenos Aires</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Todos los días: 12:00 PM a 12:00 AM</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Atención Directa: +54 9 11 0000-0000</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sede-actions">
+                    <a href="https://maps.google.com" target="_blank" class="btn-sede-outline luminous-btn"><i class="fa-solid fa-map-location-dot"></i> Ver Mapa</a>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="btn-sede-outline luminous-btn"><i class="fab fa-whatsapp"></i> Delivery</a>
+                </div>
+            </div>
+
+            <!-- Sede Villa de Mayo -->
+            <div class="sede-card">
+                <div>
+                    <div class="sede-header">
+                        <span>Sucursal</span>
+                        <h3>Sede Villa de Mayo</h3>
+                    </div>
+                    <ul class="sede-info-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Juan Domingo Perón 2308, B1614EFK Villa de Mayo, Provincia de Buenos Aires</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Todos los días: 12:00 PM a 12:00 AM</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Atención Directa: +54 9 11 0000-0000</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sede-actions">
+                    <a href="https://maps.google.com" target="_blank" class="btn-sede-outline luminous-btn"><i class="fa-solid fa-map-location-dot"></i> Ver Mapa</a>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="btn-sede-outline luminous-btn"><i class="fab fa-whatsapp"></i> Delivery</a>
+                </div>
+            </div>
+
+            <!-- TARJETA PEDIDOSYA -->
+            <div class="sede-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(235, 23, 76, 0.1) 0%, var(--bg-surface) 100%); border-color: rgba(235, 23, 76, 0.3);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <div class="sede-header" style="margin-bottom: 5px;">
+                            <span style="color: #EB174C;">Delivery Oficial</span>
+                            <h3 style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fa-solid fa-motorcycle" style="color: #EB174C;"></i> PedidosYa
+                            </h3>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 600px;">
+                            ¿Querés disfrutar de tus gustos favoritos en casa? Pedí de forma rápida y segura a través de nuestra tienda oficial en PedidosYa.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://www.pedidosya.com.ar" target="_blank" class="luminous-btn-py" style="display: inline-flex; align-items: center; gap: 10px; background: #EB174C; color: #fff; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border: none;">
+                            <i class="fa-solid fa-bag-shopping"></i> Pedir por PedidosYa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y SUGERENCIAS -->
+    <section class="section-wrapper" id="contacto" style="padding-top: 0;">
+        <div class="section-title-gold">
+            <span>Atención al Cliente</span>
+            <h2>Contacto & Sugerencias</h2>
+        </div>
+
+        <div class="contact-box">
+            <div class="contact-info">
+                <h3>Tu Opinión Nos Importa</h3>
+                <p>Queremos brindarte la mejor experiencia en tu visita a nuestras sucursales. Envianos tus dudas o comentarios y te responderemos a la brevedad.</p>
+                
+                <div class="social-box">
+                    <span>Comunidad Oficial</span>
+                    <a href="https://www.instagram.com/rabelia.artesanal/" target="_blank" class="instagram-banner-btn">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <strong>@rabelia.artesanal</strong>
+                            <div style="font-size:0.75rem; opacity:0.8;">Seguinos para novedades y promociones</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FORMULARIO CONECTADO A FORMSPREE -->
+            <form class="contact-form" action="https://formspree.io/f/meeypngz" method="POST">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" name="nombre" class="form-input" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico o WhatsApp</label>
+                    <input type="text" name="contacto" class="form-input" placeholder="Ej: tuemail@correo.com o 1112345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Sucursal</label>
+                    <select name="sucursal" class="form-select" required>
+                        <option value="muniz">Sede Muñiz</option>
+                        <option value="bellavista">Sede Bella Vista</option>
+                        <option value="villademayo">Sede Villa de Mayo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Mensaje</label>
+                    <select name="tipo_mensaje" class="form-select" required>
+                        <option value="sugerencia">Sugerencia o Comentario</option>
+                        <option value="consulta">Consulta General</option>
+                        <option value="evento">Presupuesto de Evento</option>
+                        <option value="reclamo">Atención en Salón / Delivery</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea name="mensaje" class="form-textarea" placeholder="Escribí acá tus comentarios..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit luminous-btn"><i class="fa-solid fa-paper-plane"></i> Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- EL EQUIPO DE TRABAJO (STAFF) -->
+    <div class="staff-section" id="equipo">
+        <div class="section-title-gold">
+            <span>Familia Rabelia</span>
+            <h2>Nuestro Equipo</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active luminous-btn" onclick="filtrarEquipo('todos')"><i class="fa-solid fa-users"></i> Todo el Equipo</button>
+            <button class="tab-btn luminous-btn" onclick="filtrarEquipo('muniz')"><i class="fa-solid fa-location-dot"></i> Sede Muñiz</button>
+            <button class="tab-btn luminous-btn" onclick="filtrarEquipo('villademayo')"><i class="fa-solid fa-location-dot"></i> Sede Villa de Mayo</button>
+        </div>
+
+        <div class="staff-grid">
+            <!-- MIEMBROS MUÑIZ -->
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Brenda Campos.jpg" alt="Brenda Campos">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Brenda Campos</h4>
+                    <span class="staff-role-badge">Atención al Cliente</span>
+                    <p>Atención al cliente y servicio en salón, brindando la mejor experiencia en cada visita.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Candela Quino.jpg" alt="Candela Quino">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Candela Quino</h4>
+                    <span class="staff-role-badge">Encargada de Atención</span>
+                    <p>Encargada de brindar una atención cálida y personalizada a nuestros clientes.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Ileana Celina Enriquez.jpg" alt="Ileana Celina Enriquez">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Ileana C. Enriquez</h4>
+                    <span class="staff-role-badge">Producción & Despacho</span>
+                    <p>Comprometida con la máxima calidad en el despacho de helados y elaboración de productos.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Juan Manuel Ponce.jpg" alt="Juan Manuel Ponce">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Juan Manuel Ponce</h4>
+                    <span class="staff-role-badge">Servicio en Salón</span>
+                    <p>Atención en mostrador y salón, asegurando la rapidez y amabilidad del servicio.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Mauro Tomas Rivero.jpg" alt="Mauro Tomas Rivero">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Mauro T. Rivero</h4>
+                    <span class="staff-role-badge">Cafetería & Heladería</span>
+                    <p>Especialista en atención al cliente y despacho de nuestra cafetería y heladería.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-muniz">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Victoria Ponce.jpg" alt="Victoria Ponce">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Muñiz</span>
+                    <h4>Victoria Ponce</h4>
+                    <span class="staff-role-badge">Responsable de Salón</span>
+                    <p>Responsable de salón y cafetería para que disfrutes tu estadía en Rabelia Muñiz.</p>
+                </div>
+            </div>
+
+            <!-- MIEMBROS VILLA DE MAYO -->
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Brian Agustin Villagra.jpg" alt="Brian Agustin Villagra">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Brian A. Villagra</h4>
+                    <span class="staff-role-badge">Salón & Heladería</span>
+                    <p>Atención en salón y despacho de helados con la calidad que caracteriza a Rabelia.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Brian Neto.jpg" alt="Brian Neto">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Brian Neto</h4>
+                    <span class="staff-role-badge">Servicio & Elaboración</span>
+                    <p>Encargado del servicio al cliente y elaboración de productos en Villa de Mayo.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Facundo Gabriel Castaño Maidana.jpg" alt="Facundo Castaño">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Facundo Castaño</h4>
+                    <span class="staff-role-badge">Atención Mostrador</span>
+                    <p>Comprometido con brindar un servicio ágil y la mejor atención en mostrador.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Gabriel Alejandro San Miguel.jpg" alt="Gabriel San Miguel">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Gabriel San Miguel</h4>
+                    <span class="staff-role-badge">Especialista Despacho</span>
+                    <p>Especialista en atención y despacho para ofrecer momentos únicos a nuestros clientes.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Maxi Medina.jpg" alt="Maxi Medina">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Maxi Medina</h4>
+                    <span class="staff-role-badge">Barista & Atención</span>
+                    <p>Atención al cliente y cafetería, enfocado en mantener la excelencia en cada entrega.</p>
+                </div>
+            </div>
+
+            <div class="staff-card staff-villademayo">
+                <div class="staff-img-wrapper">
+                    <img src="C:\Users\Ryzen 3\Pictures\Valentin Vega.jpg" alt="Valentin Vega">
+                </div>
+                <div class="staff-details">
+                    <span class="sede-tag">Sede Villa de Mayo</span>
+                    <h4>Valentín Vega</h4>
+                    <span class="staff-role-badge">Atención Salón</span>
+                    <p>Responsable del despacho y atención en salón en la sucursal Villa de Mayo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="https://www.instagram.com/rabelia.artesanal/" target="_blank" class="instagram-footer-btn" title="Síguenos en Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <p>Copyright 2023. Rabelia . Todos Los Derechos Reservados</p>
+    </footer>
+
+    <!-- SCRIPTS INTERACTIVOS -->
+    <script>
+        // Función de toggle para abrir/cerrar menús
+        function toggleTabMenu(categoria) {
+            const btnHelados = document.getElementById('btn-tab-helados');
+            const btnCafeteria = document.getElementById('btn-tab-cafeteria');
+            const panelHelados = document.getElementById('panel-helados');
+            const panelCafeteria = document.getElementById('panel-cafeteria');
+
+            if (categoria === 'helados') {
+                if (panelHelados.classList.contains('active-panel')) {
+                    panelHelados.classList.remove('active-panel');
+                    btnHelados.classList.remove('active');
+                } else {
+                    panelHelados.classList.add('active-panel');
+                    panelCafeteria.classList.remove('active-panel');
+                    btnHelados.classList.add('active');
+                    btnCafeteria.classList.remove('active');
+                }
+            } else if (categoria === 'cafeteria') {
+                if (panelCafeteria.classList.contains('active-panel')) {
+                    panelCafeteria.classList.remove('active-panel');
+                    btnCafeteria.classList.remove('active');
+                } else {
+                    panelCafeteria.classList.add('active-panel');
+                    panelHelados.classList.remove('active-panel');
+                    btnCafeteria.classList.add('active');
+                    btnHelados.classList.remove('active');
+                }
+            }
+        }
+
+        // Filtrado del staff por sedes
+        function filtrarEquipo(sede) {
+            const cards = document.querySelectorAll('.staff-card');
+            const btns = document.querySelectorAll('#equipo .tab-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            cards.forEach(card => {
+                if (sede === 'todos') {
+                    card.style.display = 'flex';
+                } else if (card.classList.contains('staff-' + sede)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
